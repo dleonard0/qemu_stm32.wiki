@@ -12,7 +12,7 @@ The file webroot/qmp.js contains a QMP delegate class that can execute QMP comma
         removeEventListsner(qmp_type, listener) { ... }
     }
 
-Your webapp can control a QEMU instance using the QMP (QEMU Messaging Protocol). The available QMP commands are documented in the file _qmp-commands.txt_ in the QEMU source tree. For example, let's execute _query-status_:
+Your webapp can control a QEMU instance using the QMP (QEMU Machine Protocol). The available QMP commands are documented in the file _qmp-commands.txt_ in the QEMU source tree. For example, let's execute _query-status_:
 
     var qmp = new QMP("ws://localhost:8000/");
     qmp.execute("query-status").then(function(result) {
