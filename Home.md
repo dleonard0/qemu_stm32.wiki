@@ -8,8 +8,9 @@ The idea is I mock up what the hardware looks like in a web page: that page conn
 
 ## So far
 
-* added proto=http to QEMU's chardev. This is intended to be attached to a QMP handler, but it could also be used as a general purpose character stream
+* added [[proto=http|websocket chardevs]] to QEMU's chardev. This is intended to be attached to a QMP handler, but it could also be used as a general purpose character stream
 * added [[qemu_wire|Virtual wires in QEMU]] support for ADC, GPIOs and external 'drivers'
+* implemented a simple demo to [[talk QMP from javascript|QMP execution from Javascript]].
 
 ## To-do
 
