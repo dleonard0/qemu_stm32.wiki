@@ -63,7 +63,7 @@ Internally, a wire knows what "mode" its value is in (analogue or digital), so i
     * as `false` if _v_<sub>drive</sub>&nbsp;&lt;&nbsp;&frac12;_v_<sub>intrinsic</sub>, or
     * as `true` if _v_<sub>drive</sub>&nbsp;&ge;&nbsp;&frac12;_v_<sub>intrinsic</sub>
 
-Currently, _v_<sub>intrinsic</sub>&nbsp;=&nbsp;33000000 &mu;V.
+Currently, _v_<sub>intrinsic</sub>&nbsp;=&nbsp;3300000 &mu;V.
 
 Disabling a wire-driver is achieved by driving any value with a Hi-Z strength. A convenience function helps:
 
