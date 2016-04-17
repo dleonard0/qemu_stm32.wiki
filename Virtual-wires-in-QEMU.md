@@ -2,36 +2,34 @@ QEMU can emulate some embedded SoCs, but what if you want to emulate simple sign
 
 I really wanted to attach simple emulated peripherals to STM32's GPIOs and ADCs. For the STM32 these are currently modelled in QEMU as "irq" objects. QEMU irqs are simple: either asserted or not, and with an efficient implementation for edges. I think though that irqs are the wrong model for STM32, whose I/O ports are more like tri-stateable wires. Certainly for DAC/ADC lines, the wires take variable voltages.
 
-Researching this I found another group attempting to make an AT91SAM7X emulator with QEMU. They lamented the absence of a GPIO-controlled LED as a "notoriously missing component" [Navara 2009](https://dip.felk.cvut.cz/browse/pdfcache/navarfil_2009bach.pdf). This appears to be a pain point for people emulating embedded systems.
+So, QEMU can do with some a virtual wire model to improve microcontroller emulation. In this page I will tackle modelling of the wire. Elsewhere I will tackle making UI interaction with wires more convenient.
 
-So,QEMU can do with some a virtual wire model to make microcontroller emulation more useful.
-
-Note that the intent of this is for simple wires. I²C and other bus-like channels are better done as purpose-built devices. My aim is to externalize some simple digital and analogue channels from QEMU as [Extended VCD](http://inst.eecs.berkeley.edu/~cs150/fa06/Labs/verilog-ieee.pdf#page=360) waveforms.
+Side note: the intent here is for _simple_ wires. I²C and other bus-like channels are better done as purpose-built devices so that QEMU remains quick. My ultimate aim is to externalize some simple SoC digital and analogue channels in QEMU as [Extended VCD](http://inst.eecs.berkeley.edu/~cs150/fa06/Labs/verilog-ieee.pdf#page=360) waveforms and control some through QMP.
 
 # Design
 
-The design I settled on is based on the Verilog wire model. In this model, a wire is a passive object attached to zero or more wire-drivers. Each wire-driver asserts the _value_ that the wire should take, along with the _strength_ of the assertion. The strongest attached wire-driver determines the actual value the wire.
+This design is based on the Verilog wire model. In this model, a _wire_ is a passive object attached to zero or more _wire-drivers_. Each wire-driver asserts a _value_ that the wire should take, along with the _strength_ of the assertion. The strongest attached wire-driver determines the actual value on the wire.
 
 The two object types in QEMU are available with `#include <hw/wire.h>`:
-* `qemu_wire`
-* `qemu_wiredriver`
+* `qemu_wire` (aka `struct WireState *`)
+* `qemu_wiredriver` (aka `struct WireDriverState *`)
 
-Wires are constructed with `wire = qemu_allocate_wire()`, drivers are constructed with `qemu_allocate_wiredriver()` and attached to wires with `qemu_wire_attach(wire, driver)`. You can drive a logical `true` onto the wire with `qemu_wire_drive(driver, STRENGTH_DEFAULT, true)`. Then the wire's value can sensed with `val = qemu_wire_sense(wire, &strength)`.  Here `val` would be true, and `STRENGTH_DEFAULT` would be stored in the (optional) `strength` variable.
+Wire objects are constructed with `wire = qemu_allocate_wire()`, and drivers are constructed with `driver = qemu_allocate_wiredriver(wire)`. Extra attachments can be made with `qemu_wire_attach(wire, driver)`. You can drive the value `true` onto the wire with `qemu_wire_drive(driver, STRENGTH_DEFAULT, true)`. Then the wire's value can sensed with `val = qemu_wire_sense(wire, &strength)`.  Here `val` would be set to `true`, and the (optional) `strength` value would be set to `STRENGTH_DEFAULT`.
 
-The strength level constants are defined per Verilog:
+The strength level constants are:
 
-|   | `#define` |
+| `#define` |    |
 |---|---|
-| 0 | `STRENGTH_HI_Z` |
-| 1 | `STRENGTH_SMALL` |
-| 2 | `STRENGTH_MEDIUM` |
-| 3 | `STRENGTH_WEAK` |
-| 4 | `STRENGTH_LARGE` |
-| 5 | `STRENGTH_PULL`  |
-| 6 | `STRENGTH_STRONG` |
-| 7 | `STRENGTH_SUPPLY` |
+| `STRENGTH_HI_Z`   | 0 |
+| `STRENGTH_SMALL`  | 1 |
+| `STRENGTH_MEDIUM` | 2 |
+| `STRENGTH_WEAK`   | 3 |
+| `STRENGTH_LARGE`  | 4 |
+| `STRENGTH_PULL`   | 5 |
+| `STRENGTH_STRONG` | 6 |
+| `STRENGTH_SUPPLY` | 7 |
 
-The default strength is 5. A wire driver using strength 0 (Hi-Z) is effectively disabled.
+The default strength is 5 (`STRENGTH_DEFAULT`). A wire driver set to strength `0` (Hi-Z) is effectively disabled.
 
 ## Listeners
 
