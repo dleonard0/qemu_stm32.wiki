@@ -2,7 +2,7 @@ QEMU can emulate some embedded SoCs, but what if you want to emulate simple sign
 
 I really wanted to attach simple emulated peripherals to STM32's GPIOs and ADCs. For the STM32 these are currently modelled in QEMU as "irq" objects. QEMU irqs are simple: either asserted or not, and with an efficient implementation for edges. I think though that irqs are the wrong model for STM32, whose I/O ports are more like tri-stateable wires. Certainly for DAC/ADC lines, the wires take variable voltages.
 
-So, QEMU can do with some a virtual wire model to improve microcontroller emulation. In this page I will tackle modelling of the wire. Elsewhere I will tackle making UI interaction with wires more convenient.
+So, QEMU could do with a virtual wire model to improve microcontroller emulation. On this page I describe the virtual wire model and its API. Elsewhere I will tackle UI interaction with virtual wires.
 
 Side note: the intent here is for _simple_ wires. I²C and other bus-like channels are better done as purpose-built devices so that QEMU remains quick. My ultimate aim is to externalize some simple SoC digital and analogue channels in QEMU as [Extended VCD](http://inst.eecs.berkeley.edu/~cs150/fa06/Labs/verilog-ieee.pdf#page=360) waveforms and control some through QMP.
 
