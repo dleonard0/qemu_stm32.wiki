@@ -69,7 +69,7 @@ Disabling a wire-driver is achieved by driving any value with a Hi-Z strength. A
 
 ## Integration with qemu_irq
 
-Some convenience functions are provided to have an IRQ drive a wire, or vice-versa.
+Some convenience functions are provided to have an IRQ drive a wire, or vice versa.
 
     qemu_irq qemu_wire_driver_irq(qemu_wiredriver driver, int n);
     void qemu_wire_listen_irq(qemu_wire wire, const qemu_irq *irqp);
