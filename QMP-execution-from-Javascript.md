@@ -2,7 +2,7 @@ This page builds on [[websocket chardevs]], where it was shown how QEMU can run 
 
 # class QMP
 
-The file webroot/qmp.js contains a QMP delegate class that can construct Promises to execute the given commands.
+The file webroot/qmp.js contains a QMP delegate class that can construct Promises to execute QMP commands, as well as dispatch received QMP events to listeners.
 
     class QMP {
         constructor(uri) { ... }
