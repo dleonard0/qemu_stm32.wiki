@@ -51,7 +51,7 @@ Wires should model both digital and analogue values. I settled on a union of `in
     bool qemu_wire_sense(qemu_wire wire, unsigned *strength_return);
     int  qemu_wire_sense_a(qemu_wire wire, unsigned *strength_return);
 
-Internally, a wire knows what "mode" its value is in (analogue or digital), so if the "wrong" sense function is used, it must translate its value to the other mode. Here are the translation rules:
+Internally, a wire knows what "mode" its value is in (analogue or digital), so if the "wrong" sense function is used, it can translate its value into the other mode. Here are the translation rules:
 
 * Wires are constructed with an analogue threshold value called _v_<sub>intrinsic</sub>
 * If a wire is driven by a digital value and sensed as analogue, then it senses
