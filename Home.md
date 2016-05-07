@@ -1,10 +1,10 @@
 # About
 
-This is a fork of beckus/qemu_stm32 with the idea of using a web browser to interact with the emulated target.
+This is a fork of beckus/qemu_stm32 with the goal of using a web browser to interact with the emulated target.
 
 I have some custom hardware I want to emulate: LEDs, switches, analogue signals and GPIO stuff. I plan to write the peripheral simulation in javascript/html (svg/canvas?) and have these connected to a QEMU instance over websockets.
 
-The idea is I mock up what the hardware looks like in a web page: that page connects to QEMU's QMP control/query channel. Immediately, it can query the emulator state, and a button can reset the emulator all with qmp messages.
+The idea is I mock up what the hardware looks like in a web page: that web page connects to QEMU over a QMP control/query channel. Now javascript functions can query the QEMU state and subscribe to things like GPIO changes. A button can fir a javascript callback that asserts an input into the emulator. Also another HTML button could issue a QMP reset command to the emulator.
 
 ## So far
 
