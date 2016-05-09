@@ -19,3 +19,7 @@ The idea is I mock up what the hardware looks like in a web page: that web page 
 ** represent a blinking LED in a web page
 ** supply a pushbutton on the web page linked to PA0 (the pushbutton on the P103 board)
 ** supply a small terminal console for the RS232 port (UART2)
+
+## Related work
+
+* http://lists.nongnu.org/archive/html/qemu-devel/2015-06/threads.html#04227 [Qemu-devel] [RFC] generic-gpio-led & stm32-gpio-led
