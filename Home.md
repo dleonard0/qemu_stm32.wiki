@@ -23,3 +23,5 @@ The idea is I mock up what the hardware looks like in a web page: that web page 
 ## Related work
 
 * http://lists.nongnu.org/archive/html/qemu-devel/2015-06/threads.html#04227 [Qemu-devel] [RFC] generic-gpio-led & stm32-gpio-led
+* http://lists.nongnu.org/archive/html/qemu-devel/2016-03/msg01918.html [Qemu-devel] [PATCH v5 00/15] data-driven device registers
+* http://lists.nongnu.org/archive/html/qemu-devel/2016-01/msg03340.html STM32F2xx hw/adc
