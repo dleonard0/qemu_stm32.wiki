@@ -16,9 +16,9 @@ The idea is I mock up what the hardware looks like in a web page: that web page 
 
 * add general purpose IRQ/wire attachments to qapi.json
 * extend the demo to
-** represent a blinking LED in a web page
-** supply a pushbutton on the web page linked to PA0 (the pushbutton on the P103 board)
-** supply a small terminal console for the RS232 port (UART2)
+    * represent a blinking LED in a web page
+    * supply a pushbutton on the web page linked to PA0 (the pushbutton on the P103 board)
+    * supply a small terminal console for the RS232 port (UART2)
 
 ## Related work
 
