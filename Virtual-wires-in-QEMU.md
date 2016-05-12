@@ -14,7 +14,18 @@ The two object types in QEMU are available with `#include <hw/wire.h>`:
 * `qemu_wire` (aka `struct WireState *`)
 * `qemu_wiredriver` (aka `struct WireDriverState *`)
 
-Wire objects are constructed with `wire = qemu_allocate_wire()`, and drivers are constructed with `driver = qemu_allocate_wiredriver(wire)`. Extra attachments can be made with `qemu_wire_attach(wire, driver)`. You can drive the value `true` onto the wire with `qemu_wire_drive(driver, STRENGTH_DEFAULT, true)`. Then the wire's value can sensed with `val = qemu_wire_sense(wire, &strength)`.  Here `val` would be set to `true`, and the (optional) `strength` value would be set to `STRENGTH_DEFAULT`.
+Wire objects are constructed with `wire = qemu_allocate_wire()`, and drivers are constructed with `driver = qemu_allocate_wiredriver(wire)`. Extra attachments can be made with `qemu_wire_attach(wire, driver)`. 
+
+Here is an introductory example of how the API is used:
+
+    qemu_wire_drive(driver, STRENGTH_DEFAULT, true);   // makes the driver drive 'true'
+                                                       // onto all of its attached wires
+    
+    int strength;
+    bool val = qemu_wire_sense(wire, &strength);       // sense the strongest value on the wire
+                                                       // (the &strength is optional)
+    //  val == true
+    // strength == STRENGTH_DEFAULT
 
 The strength level constants are:
 
